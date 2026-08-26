@@ -2,15 +2,19 @@ import { nucleus } from "./nucleus";
 import { isNucleusError } from "@techsolace-studios/nucleus-sdk";
 
 export async function getList<T>(model: string): Promise<T[]> {
+  if (!process.env.NUCLEUS_ENDPOINT || !process.env.NUCLEUS_API_KEY) {
+    return [];
+  }
   try {
     const page = await nucleus.get(model, { sort: "createdAt" }, { revalidate: 300 });
     return page.data.map((entry) => entry.data) as T[];
   } catch (e) {
     if (isNucleusError(e)) {
       console.error(`Nucleus fetch failed for "${model}": ${e.code} ${e.message}`);
-      return [];
+    } else {
+      console.warn(`Nucleus fetch failed for "${model}":`, e instanceof Error ? e.message : e);
     }
-    throw e;
+    return [];
   }
 }
 
@@ -35,14 +39,18 @@ export async function getBlogPosts() {
 }
 
 export async function getBlogPost(slug: string) {
+  if (!process.env.NUCLEUS_ENDPOINT || !process.env.NUCLEUS_API_KEY) {
+    return null;
+  }
   try {
     const entry = await nucleus.findOne("blog", { filter: { slug } }, { revalidate: 300 });
     return entry ? (entry.data as BlogPostEntry) : null;
   } catch (e) {
     if (isNucleusError(e)) {
       console.error(`Nucleus fetch failed for "blog" slug "${slug}": ${e.code} ${e.message}`);
-      return null;
+    } else {
+      console.warn(`Nucleus fetch failed for "blog" slug "${slug}":`, e instanceof Error ? e.message : e);
     }
-    throw e;
+    return null;
   }
 }

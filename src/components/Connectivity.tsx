@@ -34,12 +34,6 @@ type ConnectivityGroup = {
   accent: string;
   items: string[];
 };
-type ConnectivityGroupEntry = {
-  title: string;
-  icon: string;
-  accent: string;
-  items: string;
-};
 type ConnectivityContent = {
   eyebrow: string;
   headingPrefix: string;

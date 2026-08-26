@@ -6,12 +6,6 @@ type AmenityGroup = {
   accent: string;
   items: string[];
 };
-type AmenityGroupEntry = {
-  icon: string;
-  title: string;
-  accent: string;
-  items: string;
-};
 type HeroServiceContent = {
   heading: string;
   imagePhoto: string;

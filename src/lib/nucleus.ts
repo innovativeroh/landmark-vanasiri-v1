@@ -8,8 +8,8 @@ import { createClient, type Environment } from "@techsolace-studios/nucleus-sdk"
 // }
 
 export const nucleus = createClient({
-  endpoint: process.env.NUCLEUS_ENDPOINT!,
-  apiKey: process.env.NUCLEUS_API_KEY!,
+  endpoint: process.env.NUCLEUS_ENDPOINT || "https://api.nucleus.cloud",
+  apiKey: process.env.NUCLEUS_API_KEY || "dummy-key",
   projectId: process.env.NUCLEUS_PROJECT_ID,
   environment: process.env.NUCLEUS_ENVIRONMENT as Environment | undefined,
 });

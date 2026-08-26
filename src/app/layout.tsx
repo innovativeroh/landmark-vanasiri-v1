@@ -29,6 +29,7 @@ async function getSiteSettings(): Promise<SiteSettings> {
 export async function generateMetadata(): Promise<Metadata> {
   const { metaTitle, metaDescription, ogImage } = await getSiteSettings();
   return {
+    metadataBase: new URL("https://mulberryhills.landmark-prop.com"),
     title: metaTitle,
     description: metaDescription,
     openGraph: {

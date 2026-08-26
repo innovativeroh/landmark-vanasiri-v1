@@ -27,11 +27,12 @@ const fallback: FooterContent = {
 
 const fallbackLinks: FooterNavLink[] = [
   { label: 'Home', href: '/' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Amenities & Layout', href: '#amenities' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'About Us', href: '/#about' },
+  { label: 'Amenities & Layout', href: '/#amenities' },
+  { label: 'FAQ', href: '/#faq' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Contact Us', href: '#contact' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Contact Us', href: '/#contact' },
 ];
 
 export default async function Footer() {
@@ -71,6 +72,9 @@ export default async function Footer() {
               <div data-w-id="45e5b901-c7f4-283d-5f0f-a774bdcc7456" className="footer-divider"></div>
               <div data-w-id="45e5b901-c7f4-283d-5f0f-a774bdcc7457" className="footer-bottom-box">
                 <div className="footer-bottom-content">{data.copyright}</div>
+                <div className="footer-bottom-legal">
+                  <a href="/privacy-policy" className="footer-menu footer-legal-link">Privacy Policy</a>
+                </div>
               </div>
             </div>
           </div>
